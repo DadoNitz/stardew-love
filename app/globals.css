@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+:root {
+  --cream: #fef6e8;
+  --cream-dark: #f5e8cc;
+  --warm-brown: #3d1a0a;
+  --warm-brown-mid: #7a3b1e;
+  --gold: #c8962a;
+  --gold-light: #f4c55a;
+  --pink: #d4536a;
+  --pink-light: #f090a8;
+  --pink-pale: #fde8ef;
+  --green-dark: #2d5a2e;
+  --green-mid: #4a8a3e;
+  --green-light: #7dbf6e;
+  --sky-day: #87ceeb;
+  --sky-warm: #ffd090;
+  --night-deep: #0d0820;
+  --night-mid: #1a1040;
+  --pixel-pink: #ff85a1;
+  --pixel-purple: #c77dff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--night-deep);
+  color: var(--warm-brown);
+  overflow-x: hidden;
+}
+
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.font-body { font-family: 'Lato', sans-serif; }
+.font-pixel { font-family: 'Press Start 2P', monospace; }
+.font-vt { font-family: 'VT323', monospace; }
+
+::selection { background: var(--pink); color: white; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--night-deep); }
+::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 3px; }
+
+/* Animations */
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(3deg); }
+  66% { transform: translateY(-6px) rotate(-2deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.5); }
+}
+
+@keyframes petalDrift {
+  0% { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 0.9; }
+  100% { transform: translateY(105vh) rotate(540deg) translateX(60px); opacity: 0; }
+}
+
+@keyframes sparkleAppear {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+
+@keyframes aurora {
+  0% { transform: translateX(-60%) skewX(-8deg) scaleY(1); opacity: 0; }
+  30% { opacity: 0.5; scaleY: 1.1; }
+  70% { opacity: 0.4; }
+  100% { transform: translateX(160%) skewX(-8deg) scaleY(1); opacity: 0; }
+}
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-6deg); transform-origin: top; }
+  50% { transform: rotate(6deg); transform-origin: top; }
+}
+
+@keyframes shootingStarAnim {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: 1; }
+  90% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(-250px, 250px); }
+}
+
+@keyframes cloudMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-40px); }
+}
+
+@keyframes butterflySway {
+  0%, 100% { transform: translateY(0) rotate(-5deg) scaleX(1); }
+  25% { transform: translateY(-8px) rotate(5deg) scaleX(-1); }
+  50% { transform: translateY(-15px) rotate(-3deg) scaleX(1); }
+  75% { transform: translateY(-8px) rotate(4deg) scaleX(-1); }
+}
+
+/* Pixel border style from mockup */
+.card-warm {
+  background: var(--cream);
+  border: 2px solid var(--cream-dark);
+  box-shadow: 0 4px 20px rgba(61, 26, 10, 0.12), 0 1px 4px rgba(61, 26, 10, 0.1);
+}
+
+.card-warm-border {
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(200, 150, 42, 0.15);
+}
+
+.btn-primary {
+  background: var(--pink);
+  color: white;
+  border: none;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(212, 83, 106, 0.4);
+}
+
+.btn-primary:hover {
+  background: #c03d58;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 83, 106, 0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--warm-brown);
+  border: 2px solid var(--warm-brown);
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--warm-brown);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+/* Pixel decorative divider */
+.pixel-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.pixel-divider::before,
+.pixel-divider::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--pink));
+}
+
+.pixel-divider::after {
+  background: linear-gradient(to left, transparent, var(--pink));
+}
